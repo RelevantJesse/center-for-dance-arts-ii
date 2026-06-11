@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register &mdash; Center for Dance Arts II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CDA</span>
+      <span class="brand-name">Center for Dance Arts <em>II</em></span>
+    </a>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="register.html" class="active">Register</a>
+      <a href="payments.html" class="nav-cta">Pay Balance</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Enrollment</p>
+      <h1>Register for <em>classes</em></h1>
+      <p>Reserve your dancer&rsquo;s place for the 2026&ndash;2027 season. A one-time $25 registration fee applies per family; tuition is billed monthly.</p>
+    </section>
+
+    <section class="section">
+      <div class="form-wrap">
+
+        <form id="registerForm" novalidate>
+          <h2 class="form-section-title">Student</h2>
+          <div class="field-grid">
+            <div>
+              <label for="studentFirst">First name</label>
+              <input type="text" id="studentFirst" name="studentFirst" autocomplete="given-name" required>
+              <p class="field-error">Please enter the student&rsquo;s first name.</p>
+            </div>
+            <div>
+              <label for="studentLast">Last name</label>
+              <input type="text" id="studentLast" name="studentLast" autocomplete="family-name" required>
+              <p class="field-error">Please enter the student&rsquo;s last name.</p>
+            </div>
+            <div>
+              <label for="studentDob">Date of birth</label>
+              <input type="date" id="studentDob" name="studentDob" required>
+              <p class="field-error">Please enter a date of birth.</p>
+            </div>
+            <div>
+              <label for="experience">Experience level</label>
+              <select id="experience" name="experience">
+                <option value="new">New to dance</option>
+                <option value="beginner">1&ndash;2 years</option>
+                <option value="intermediate">3&ndash;5 years</option>
+                <option value="advanced">6+ years</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 class="form-section-title">Parent / Guardian</h2>
+          <div class="field-grid">
+            <div>
+              <label for="guardianName">Full name</label>
+              <input type="text" id="guardianName" name="guardianName" autocomplete="name" required>
+              <p class="field-error">Please enter a parent or guardian name.</p>
+            </div>
+            <div>
+              <label for="guardianPhone">Phone</label>
+              <input type="tel" id="guardianPhone" name="guardianPhone" autocomplete="tel" placeholder="(555) 555-0123" required>
+              <p class="field-error">Please enter a valid phone number.</p>
+            </div>
+            <div class="full">
+              <label for="guardianEmail">Email</label>
+              <input type="email" id="guardianEmail" name="guardianEmail" autocomplete="email" required>
+              <p class="field-error">Please enter a valid email address. This is your account ID for payments.</p>
+            </div>
+          </div>
+
+          <h2 class="form-section-title">Choose Classes</h2>
+          <div class="class-picker" id="classPicker"></div>
+          <p class="field-error" id="classError">Please select at least one class.</p>
+
+          <div class="summary-box hidden" id="summaryBox">
+            <div id="summaryLines"></div>
+            <div class="summary-line"><span>Registration fee (one-time)</span><span id="regFee"></span></div>
+            <div class="summary-line total"><span>Due at first billing</span><span id="summaryTotal"></span></div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="waiver" required>
+            <label for="waiver">I acknowledge the studio&rsquo;s liability waiver and agree to the monthly tuition policy.</label>
+          </div>
+          <p class="field-error" id="waiverError">Please acknowledge the waiver to continue.</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold">Complete Registration</button>
+          </div>
+        </form>
+
+        <div class="success-panel hidden" id="successPanel">
+          <span class="success-mark">&#10043;</span>
+          <h2>Welcome to the studio!</h2>
+          <p id="successDetail"></p>
+          <p class="muted">A confirmation has been recorded. Your first month&rsquo;s tuition and registration fee have been added to your account balance.</p>
+          <div class="form-actions">
+            <a class="btn btn-solid" href="payments.html">Pay Your Balance</a>
+            <a class="btn btn-ghost" href="register.html">Register Another Student</a>
+          </div>
+        </div>
+
+        <p class="notice">Demo note: registrations are stored in your browser (localStorage). In production this form would submit to the studio&rsquo;s enrollment system.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="brand-name">Center for Dance Arts <em>II</em></p>
+        <p class="muted">214 Arabesque Lane &middot; Suite 2<br>Your City, ST 00000</p>
+      </div>
+      <div>
+        <p class="footer-head">Visit</p>
+        <a href="gallery.html">Gallery</a>
+        <a href="schedule.html">Schedule</a>
+      </div>
+      <div>
+        <p class="footer-head">Enroll</p>
+        <a href="register.html">Register</a>
+        <a href="payments.html">Pay Balance</a>
+      </div>
+      <div>
+        <p class="footer-head">Contact</p>
+        <a href="mailto:info@cdaii.example">info@cdaii.example</a>
+        <a href="tel:+15555550123">(555) 555-0123</a>
+      </div>
+    </div>
+    <p class="footer-fine">&copy; 2026 Center for Dance Arts II. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
